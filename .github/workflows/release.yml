@@ -117,10 +117,11 @@ jobs:
         run: |
           $tag = '${{ steps.v.outputs.tag }}'
           $ver = '${{ steps.v.outputs.version }}'
-          $preFlag = if ('${{ steps.v.outputs.pre }}' -eq 'true') { '--prerelease' } else { '' }
           $files = @(
             Get-ChildItem Releases/* | ForEach-Object { $_.FullName }
             Get-ChildItem Releases-arm64/* | ForEach-Object { $_.FullName }
             Get-ChildItem publish-mac/* | ForEach-Object { $_.FullName }
           )
-          gh release create $tag @files --title "Probe $ver" --notes "Probe File Manager $ver by Deeven Seru." $preFlag
+          $ghArgs = @($tag) + $files + @('--title', "Probe $ver", '--notes', "Probe File Manager $ver by Deeven Seru.")
+          if ('${{ steps.v.outputs.pre }}' -eq 'true') { $ghArgs += '--prerelease' }
+          gh release create @ghArgs
