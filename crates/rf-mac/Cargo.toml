@@ -35,7 +35,7 @@ serde_json = "1"
 velopack = { path = "../../vendor/velopack" }
 
 [dev-dependencies]
-zip = { version = "9.3", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "aes-crypto"] }
+zip = { version = "9.0", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "aes-crypto"] }
 
 [profile.release]
 lto = "thin"
