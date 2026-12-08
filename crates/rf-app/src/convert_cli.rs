@@ -27,7 +27,7 @@ pub struct Job {
     pub max_side: Option<u32>,
 }
 
-const USAGE: &str = "usage: rustyfiles convert <files...> --to <png|jpg|webp|jxl|bmp|tif|gif|ico|qoi|md|html|txt> [--quality 1-100] [--max <pixels>]";
+const USAGE: &str = "usage: probe convert <files...> --to <png|jpg|webp|jxl|bmp|tif|gif|ico|qoi|md|html|txt> [--quality 1-100] [--max <pixels>]";
 
 /// Reads the words after `convert`. A format is named by its extension (`png`, `jpg`, `jpeg`, `tiff`, `jxl`…), in any case.
 pub fn parse(args: &[String]) -> Result<Job, String> {

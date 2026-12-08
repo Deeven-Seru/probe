@@ -65,9 +65,9 @@ enum Support {
     /// Every message the coffee strip can show, in order; each answer moves to the next.
     static func messages(starts n: Int) -> [String] {
         [
-            String(localized: "Hi, I'm Özer. I build rustyfiles on my own, in my free time. If it helps you, would you buy me a coffee?"),
-            String(localized: "You have opened rustyfiles \(n) times, so it must be useful to you. With a coffee, the next feature comes a little sooner."),
-            String(localized: "rustyfiles is free, without ads and open source, and it will stay that way. It lives on small support from people who use it, like you."),
+            String(localized: "Hi, I'm Özer. I build Probe on my own, in my free time. If it helps you, would you buy me a coffee?"),
+            String(localized: "You have opened Probe \(n) times, so it must be useful to you. With a coffee, the next feature comes a little sooner."),
+            String(localized: "Probe is free, without ads and open source, and it will stay that way. It lives on small support from people who use it, like you."),
             String(localized: "Behind this file manager there is one person and a lot of coffee. I'd be very happy if one cup came from you."),
             String(localized: "Thank you for using it. If you'd like to help keep the project going, even a small donation means a lot."),
         ]
@@ -129,7 +129,7 @@ final class SupportStrip: FlippedView {
         switch kind {
         case .star:
             icon.image = Icons.menu("star")
-            label.stringValue = String(localized: "Is rustyfiles useful to you? A star on GitHub helps others find it too.")
+            label.stringValue = String(localized: "Is Probe useful to you? A star on GitHub helps others find it too.")
             buttons = [
                 button(String(localized: "Star"), primary: true) { Support.starAnswered(star: true) },
                 button(String(localized: "Don't show again"), primary: false) { Support.starAnswered(star: false) },

@@ -1311,7 +1311,7 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
         case .NotFound:
             return (String(localized: "“\(name)” can’t be found."), false)
         case .PermissionDenied:
-            return (String(localized: "rustyfiles can’t open “\(name)” because it doesn’t have permission. You can give it access in System Settings › Privacy & Security › Full Disk Access."), true)
+            return (String(localized: "Probe can’t open “\(name)” because it doesn’t have permission. You can give it access in System Settings › Privacy & Security › Full Disk Access."), true)
         default:
             return (String(localized: "“\(name)” can’t be opened: \(error.localizedDescription)"), false)
         }

@@ -43,15 +43,15 @@ enum StateAPI {
             FileHandle.standardError.write(Data((s + "\n").utf8))
             return 1
         }
-        guard var a = address(socketPath) else { return fail("rustyfiles: the state socket's path is too long") }
+        guard var a = address(socketPath) else { return fail("probe: the state socket's path is too long") }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
-        guard fd >= 0 else { return fail("rustyfiles: no socket") }
+        guard fd >= 0 else { return fail("probe: no socket") }
         defer { close(fd) }
         var tv = timeval(tv_sec: 5, tv_usec: 0)
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
         let ok = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
         guard ok == 0 else {
-            return fail("rustyfiles is not running, or Settings › Advanced › “Let scripts read the open folders” is off.")
+            return fail("Probe is not running, or Settings › Advanced › “Let scripts read the open folders” is off.")
         }
         var out = Data()
         var buf = [UInt8](repeating: 0, count: 65536)
@@ -60,7 +60,7 @@ enum StateAPI {
             if n <= 0 { break }
             out.append(buf, count: n)
         }
-        guard !out.isEmpty else { return fail("rustyfiles did not answer") }
+        guard !out.isEmpty else { return fail("Probe did not answer") }
         FileHandle.standardOutput.write(out)
         FileHandle.standardOutput.write(Data("\n".utf8))
         return 0

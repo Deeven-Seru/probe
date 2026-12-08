@@ -86,7 +86,7 @@ enum SettingsContent {
             return [
                 .card(
                     title: String(localized: "Language"),
-                    detail: String(localized: "Takes effect when rustyfiles opens again."),
+                    detail: String(localized: "Takes effect when Probe opens again."),
                     icon: "languages",
                     control: .choice(
                         options: [("system", String(localized: "System"))] + AppSettings.languages,
@@ -201,7 +201,7 @@ enum SettingsContent {
         case .about:
             func open(_ s: String) -> () -> Void { { if let u = URL(string: s) { NSWorkspace.shared.open(u) } } }
             return [
-                .card(title: "rustyfiles", detail: String(localized: "A file manager that never freezes. Written in Rust."), icon: "info", control: .value(String(localized: "Version \(Updater.version)"))),
+                .card(title: "Probe", detail: String(localized: "A file manager that never freezes. Written in Rust."), icon: "info", control: .value(String(localized: "Version \(Updater.version)"))),
                 .section(String(localized: "Updates")),
                 .card(
                     title: Updater.summary, detail: nil, icon: "refresh-cw",
@@ -209,7 +209,7 @@ enum SettingsContent {
                         ? [(String(localized: "Restart to update"), { Updater.restart() })]
                         : [(String(localized: "Check for updates"), { Updater.check(manual: true) })])),
                 .card(
-                    title: String(localized: "Download updates by themselves"), detail: String(localized: "Looks soon after start and every two hours; a new version installs when rustyfiles restarts."), icon: "download",
+                    title: String(localized: "Download updates by themselves"), detail: String(localized: "Looks soon after start and every two hours; a new version installs when Probe restarts."), icon: "download",
                     control: .toggle(get: { AppSettings.autoUpdate }, set: { AppSettings.autoUpdate = $0 })),
                 .card(
                     title: String(localized: "Beta versions"), detail: String(localized: "Pre-releases arrive as updates too. A beta installed by hand takes the next betas anyway."), icon: "flask-conical",
@@ -233,7 +233,7 @@ extension SettingsContent {
         var rows: [SettingsRow] = [
             .section(String(localized: "Startup")),
             .card(
-                title: String(localized: "When rustyfiles starts"), detail: nil, icon: "power",
+                title: String(localized: "When Probe starts"), detail: nil, icon: "power",
                 control: .choice(
                     options: [
                         ("resume", String(localized: "Continue where you left off")), ("home", String(localized: "Open a new tab")),
@@ -1324,7 +1324,7 @@ enum FerryPage {
         var rows: [SettingsRow] = [
             .card(
                 title: String(localized: "Use Ferry"),
-                detail: String(localized: "rustyfiles on the same network find each other; files go encrypted straight from device to device, with no server or account. When you turn it on, macOS may ask to let rustyfiles find devices on your local network: allow it."),
+                detail: String(localized: "Probe on the same network find each other; files go encrypted straight from device to device, with no server or account. When you turn it on, macOS may ask to let Probe find devices on your local network: allow it."),
                 icon: "send",
                 control: .toggle(get: { FerrySettings.enabled }, set: { FerrySettings.enabled = $0 })),
         ]
@@ -1363,7 +1363,7 @@ enum FerryPage {
         if svc.peers.isEmpty {
             rows.append(.card(
                 title: String(localized: "No devices yet"),
-                detail: String(localized: "rustyfiles must be open on the other device, with Ferry on. A device you haven’t paired with is listed only while its visibility is Everyone."),
+                detail: String(localized: "Probe must be open on the other device, with Ferry on. A device you haven’t paired with is listed only while its visibility is Everyone."),
                 icon: "wifi", control: .none))
         }
         for peer in svc.peers {

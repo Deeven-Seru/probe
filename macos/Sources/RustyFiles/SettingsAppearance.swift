@@ -291,7 +291,7 @@ extension SettingsContent {
         var rows: [SettingsRow] = [
             .card(
                 title: String(localized: "Icons"),
-                detail: String(localized: "macOS: Apple's symbols, as in Finder. rustyfiles: the set the Windows app draws."), icon: "layout-grid",
+                detail: String(localized: "macOS: Apple's symbols, as in Finder. Probe: the set the Windows app draws."), icon: "layout-grid",
                 control: .choice(
                     options: [("macos", "macOS"), ("rustyfiles", "rustyfiles")],
                     get: { AppSettings.iconStyle }, set: { AppSettings.iconStyle = $0 })),
@@ -299,7 +299,7 @@ extension SettingsContent {
                 title: String(localized: "Animations"), detail: String(localized: "Selections glide and switches slide. Nothing waits for them."), icon: "sparkles",
                 control: .toggle(get: { AppSettings.animations }, set: { AppSettings.animations = $0 })),
             .card(
-                title: String(localized: "App icon"), detail: String(localized: "rustyfiles' icon in the Dock, while it runs. It stays after updates."), icon: "image",
+                title: String(localized: "App icon"), detail: String(localized: "Probe' icon in the Dock, while it runs. It stays after updates."), icon: "image",
                 control: .buttons([(String(localized: "Choose…"), { AppIcon.pick() })] + (AppIcon.isCustom ? [(String(localized: "Default"), { AppIcon.reset() })] : []))),
             .card(
                 title: String(localized: "Show scroll bars"), detail: nil, icon: "move-vertical",
