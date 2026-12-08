@@ -39,7 +39,7 @@ jobs:
         with:
           shared-key: release-${{ matrix.arch }}
       - name: Build
-        run: cargo build --release --locked ${{ matrix.target-args }} -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate
+        run: cargo build --release ${{ matrix.target-args }} -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate
       - name: Collect binaries
         shell: pwsh
         run: |
