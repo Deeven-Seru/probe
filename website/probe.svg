@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#202228" />
+      <stop offset="52%" stop-color="#111216" />
+      <stop offset="100%" stop-color="#060709" />
+    </linearGradient>
+
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#525660" stop-opacity="0.75" />
+      <stop offset="35%" stop-color="#282A31" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="well-grad" cx="42%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#262830" />
+      <stop offset="75%" stop-color="#121318" />
+      <stop offset="100%" stop-color="#08090C" />
+    </radialGradient>
+
+    <linearGradient id="folder-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#32353F" />
+      <stop offset="60%" stop-color="#1C1E24" />
+      <stop offset="100%" stop-color="#121318" />
+    </linearGradient>
+
+    <linearGradient id="folder-stroke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6A6E7B" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2C2F38" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="probe-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFB25C" />
+      <stop offset="50%" stop-color="#FF7A26" />
+      <stop offset="100%" stop-color="#E64808" />
+    </linearGradient>
+
+    <radialGradient id="core-glow" cx="50%" cy="54%" r="45%">
+      <stop offset="0%" stop-color="#FF7A26" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#FF6B1A" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="probe-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg-grad)" />
+  <rect x="25.5" y="25.5" width="461" height="461" rx="106.5" fill="none" stroke="url(#rim-grad)" stroke-width="2.5" />
+
+  <circle cx="256" cy="272" r="175" fill="url(#core-glow)" />
+
+  <path d="M 118 148
+           C 118 134 129 124 143 124
+           H 218
+           C 229 124 239 130 245 140
+           L 256 158
+           C 261 165 269 170 278 170
+           H 369
+           C 383 170 394 181 394 195
+           V 368
+           C 394 384 381 396 365 396
+           H 146
+           C 130 396 118 384 118 368 Z" fill="url(#folder-grad)" stroke="url(#folder-stroke)" stroke-width="2.5" />
+
+  <path d="M 134 188
+           H 378
+           V 362
+           C 378 372 370 380 360 380
+           H 152
+           C 142 380 134 372 134 362 Z" fill="url(#well-grad)" opacity="0.72" />
+
+  <g filter="url(#probe-glow)">
+    <path d="M 294 234 A 42 42 0 0 1 294 294" fill="none" stroke="url(#probe-grad)" stroke-width="7" stroke-linecap="round" opacity="0.82" />
+    <path d="M 314 216 A 66 66 0 0 1 314 312" fill="none" stroke="url(#probe-grad)" stroke-width="6" stroke-linecap="round" opacity="0.55" />
+    <circle cx="242" cy="264" r="36" fill="none" stroke="url(#probe-grad)" stroke-width="11" />
+    <circle cx="242" cy="264" r="11" fill="url(#probe-grad)" />
+    <line x1="215" y1="291" x2="184" y2="322" stroke="url(#probe-grad)" stroke-width="12" stroke-linecap="round" />
+  </g>
+</svg>
