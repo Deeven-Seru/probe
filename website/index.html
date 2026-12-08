@@ -8,30 +8,26 @@
   <link rel="icon" type="image/svg+xml" href="probe.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080b;
-      --surface: #111216;
-      --surface-2: #191b22;
+      --bg: #06070a;
+      --surface: #101218;
+      --surface-2: #171a23;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f3f4f6;
+      --text: #f4f5f7;
       --muted: #9ca3af;
       --subtle: #6b7280;
       --accent: #ff7a26;
       --accent-light: #ffb25c;
       --accent-dark: #e64808;
-      --accent-glow: rgba(255, 122, 38, 0.18);
-      --radius: 16px;
+      --accent-glow: rgba(255, 122, 38, 0.16);
+      --radius: 18px;
       --max-w: 1120px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -43,17 +39,15 @@
 
     body {
       background:
-        radial-gradient(900px 520px at 50% -10%, rgba(255, 122, 38, 0.14), transparent 65%),
-        radial-gradient(600px 400px at 85% 20%, rgba(255, 178, 92, 0.05), transparent 60%),
+        radial-gradient(1000px 560px at 50% -8%, rgba(255, 122, 38, 0.14), transparent 65%),
+        radial-gradient(640px 420px at 82% 24%, rgba(255, 178, 92, 0.05), transparent 60%),
         var(--bg);
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
@@ -67,9 +61,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(7, 8, 11, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 7, 10, 0.76);
       border-bottom: 1px solid var(--border);
     }
 
@@ -83,15 +77,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: -0.02em;
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
     }
 
@@ -99,13 +93,11 @@
       display: flex;
       align-items: center;
       gap: 28px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .nav-cta {
       padding: 8px 16px;
@@ -113,31 +105,91 @@
       background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-dark));
       color: #090a0d !important;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
     /* Hero */
     .hero {
-      padding: 88px 0 64px;
+      padding: 80px 0 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Hyperframe animated emblem stage */
+    .hero-stage {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 122, 38, 0.28);
+      animation: pulseRing 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pulse-ring.r2 {
+      animation-delay: 1.8s;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255, 122, 38, 0.22) 0deg, rgba(255, 122, 38, 0) 65deg, transparent 360deg);
+      animation: spin 6s linear infinite;
+      mask-image: radial-gradient(circle, transparent 42%, black 44%, black 70%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, transparent 42%, black 44%, black 70%, transparent 72%);
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.66); opacity: 0.75; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     .hero-icon {
+      position: relative;
+      z-index: 2;
+      display: block;
       width: 96px;
       height: 96px;
-      margin: 0 auto 24px;
-      filter: drop-shadow(0 18px 42px rgba(255, 122, 38, 0.25));
+      filter: drop-shadow(0 18px 40px rgba(255, 122, 38, 0.3));
+      transition: transform 0.25s ease;
+    }
+
+    .hero-stage:hover .hero-icon {
+      transform: scale(1.05);
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
@@ -146,7 +198,7 @@
       color: var(--accent-light);
       font-size: 0.82rem;
       font-weight: 500;
-      margin-bottom: 24px;
+      margin: 0 auto 22px;
     }
 
     .badge-dot {
@@ -158,26 +210,26 @@
     }
 
     h1 {
-      font-size: clamp(2.5rem, 5.5vw, 4.1rem);
-      font-weight: 700;
+      font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+      font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.08;
+      line-height: 1.06;
       max-width: 820px;
       margin: 0 auto 20px;
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #ffffff 25%, #ffb25c 70%, #ff7a26 100%);
+      background: linear-gradient(135deg, #ffffff 20%, #ffb25c 68%, #ff7a26 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero-sub {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 38px;
+      max-width: 600px;
+      margin: 0 auto 36px;
     }
 
     .hero-actions {
@@ -196,7 +248,7 @@
       padding: 14px 24px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
@@ -210,7 +262,7 @@
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(255, 122, 38, 0.34);
+      box-shadow: 0 16px 40px rgba(255, 122, 38, 0.36);
     }
 
     .btn-secondary {
@@ -230,18 +282,53 @@
       color: var(--subtle);
     }
 
+    /* Benchmark Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 820px;
+      width: 100%;
+      margin: 44px auto 0;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(16, 18, 24, 0.85);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .metric {
+      text-align: center;
+      padding: 4px 8px;
+    }
+
+    .metric-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     /* Mockup Window */
     .preview-wrap {
-      margin: 54px auto 0;
-      max-width: 960px;
+      margin: 48px auto 0;
+      width: 100%;
+      max-width: 980px;
       border-radius: 20px;
       padding: 1px;
-      background: linear-gradient(180deg, rgba(255, 122, 38, 0.32), rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.03));
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, rgba(255, 122, 38, 0.34), rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.03));
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
     }
 
     .preview-window {
-      background: #0d0e13;
+      background: #0c0d12;
       border-radius: 19px;
       overflow: hidden;
       text-align: left;
@@ -252,22 +339,12 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: #14161d;
+      background: #13151d;
       border-bottom: 1px solid var(--border);
     }
 
-    .dots {
-      display: flex;
-      gap: 8px;
-    }
-
-    .dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
+    .dots { display: flex; gap: 8px; }
+    .dots span { width: 11px; height: 11px; border-radius: 50%; }
     .dots span:nth-child(1) { background: #ff5f57; }
     .dots span:nth-child(2) { background: #febc2e; }
     .dots span:nth-child(3) { background: #28c840; }
@@ -275,16 +352,18 @@
     .tabs {
       display: flex;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-family: "JetBrains Mono", monospace;
     }
 
     .tab {
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 7px;
       color: var(--muted);
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .tab.active {
@@ -295,19 +374,19 @@
 
     .panes {
       display: grid;
-      grid-template-columns: 200px 1fr 1fr;
-      min-height: 310px;
+      grid-template-columns: 196px 1fr 1fr;
+      min-height: 320px;
     }
 
     .sidebar {
       padding: 16px 12px;
       border-right: 1px solid var(--border);
-      background: #0f1016;
+      background: #0e1015;
       font-size: 0.84rem;
     }
 
     .sidebar-group {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--subtle);
@@ -331,16 +410,14 @@
     .pane {
       padding: 14px 16px;
       border-right: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .pane:last-child {
-      border-right: none;
-    }
+    .pane:last-child { border-right: none; }
 
     .pane-path {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       padding: 6px 10px;
       border-radius: 8px;
@@ -356,6 +433,12 @@
       padding: 7px 10px;
       border-radius: 8px;
       color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .file-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
     }
 
     .file-row.selected {
@@ -365,31 +448,26 @@
 
     .file-meta {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--subtle);
     }
 
     /* Features */
-    section {
-      padding: 84px 0;
-    }
+    section { padding: 88px 0; }
 
     .section-head {
       text-align: center;
       max-width: 640px;
-      margin: 0 auto 48px;
+      margin: 0 auto 52px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
       letter-spacing: -0.03em;
       margin-bottom: 12px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
 
     .grid-3 {
       display: grid;
@@ -398,30 +476,34 @@
     }
 
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(23, 26, 35, 0.72), rgba(16, 18, 24, 0.92));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
-      border-color: rgba(255, 122, 38, 0.35);
-      transform: translateY(-2px);
+      border-color: rgba(255, 122, 38, 0.38);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
     }
 
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+    .asset-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--accent-glow);
-      color: var(--accent-light);
-      font-size: 1.2rem;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 122, 38, 0.25);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 178, 92, 0.18), rgba(255, 122, 38, 0.06));
+      border: 1px solid rgba(255, 122, 38, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .asset-badge svg {
+      width: 26px;
+      height: 26px;
     }
 
     .card h3 {
@@ -456,10 +538,7 @@
       gap: 18px;
     }
 
-    .dl-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 4px;
-    }
+    .dl-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
 
     .dl-card .arch {
       font-family: "JetBrains Mono", monospace;
@@ -468,11 +547,7 @@
       margin-bottom: 10px;
     }
 
-    .dl-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .dl-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .dl-note {
       max-width: 880px;
@@ -485,11 +560,8 @@
       font-size: 0.88rem;
     }
 
-    .dl-note strong {
-      color: var(--text);
-    }
+    .dl-note strong { color: var(--text); }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0;
@@ -508,6 +580,7 @@
     @media (max-width: 860px) {
       .grid-3 { grid-template-columns: 1fr; }
       .downloads-grid { grid-template-columns: 1fr; }
+      .metrics-bar { grid-template-columns: 1fr; gap: 12px; }
       .panes { grid-template-columns: 1fr; }
       .sidebar { display: none; }
       .pane:last-child { display: none; }
@@ -532,16 +605,24 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <img src="probe.svg" alt="Probe File Manager" class="hero-icon" />
+      <div class="container hero-inner">
+        <div class="hero-stage">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring r2"></div>
+          <div class="radar-sweep"></div>
+          <img src="probe.svg" alt="Probe File Manager" class="hero-icon" />
+        </div>
+
         <div class="badge">
           <span class="badge-dot"></span>
           <span>v1.1.6 · Built by Deeven Seru</span>
         </div>
+
         <h1>The file manager that <span class="gradient-text">never freezes.</span></h1>
         <p class="hero-sub">
           Native speed for Windows and macOS. Open 100,000-file folders instantaneously, browse archives like folders, preview anything, and transfer files directly over your local network.
         </p>
+
         <div class="hero-actions">
           <a href="https://github.com/Deeven-Seru/probe/releases/latest/download/probe-win-Setup.exe" class="btn btn-primary">
             Download for Windows (.exe)
@@ -554,6 +635,21 @@
           Windows 10/11 (x64 &amp; ARM64) · macOS Universal (Apple Silicon &amp; Intel)
         </div>
 
+        <div class="metrics-bar">
+          <div class="metric">
+            <div class="metric-val">100,000+</div>
+            <div class="metric-lbl">Files sorted without UI stalls</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">0 ms</div>
+            <div class="metric-lbl">Electron or WebView overhead</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">E2E LAN</div>
+            <div class="metric-lbl">Encrypted Ferry device transfer</div>
+          </div>
+        </div>
+
         <div class="preview-wrap">
           <div class="preview-window">
             <div class="window-bar">
@@ -563,7 +659,7 @@
                 <div class="tab">release-v1.1.6.zip</div>
                 <div class="tab">Downloads</div>
               </div>
-              <div style="font-size:0.75rem;color:var(--subtle);font-family:'JetBrains Mono',monospace;">Ferry: Ready</div>
+              <div style="font-size:0.74rem;color:var(--accent-light);font-family:'JetBrains Mono',monospace;">Ferry: Ready</div>
             </div>
             <div class="panes">
               <div class="sidebar">
@@ -606,32 +702,68 @@
         </div>
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon">&#9889;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFB25C"/><stop offset="100%" stop-color="#FF7A26"/></linearGradient></defs>
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
             <h3>Zero-Freeze Directory Engine</h3>
-            <p>Multi-threaded enumeration and sorting handle 100,000+ files without locking up the UI or spiking memory.</p>
+            <p>Multi-threaded enumeration and natural sorting handle 100,000+ files without locking up the UI or spiking memory.</p>
           </div>
           <div class="card">
-            <div class="card-icon">&#128193;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF9B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <line x1="12" y1="4" x2="12" y2="20"/>
+              </svg>
+            </div>
             <h3>Dual Panes &amp; Tabs</h3>
             <p>Move, compare, and organize across side-by-side panes and persistent tabs with full keyboard navigation.</p>
           </div>
           <div class="card">
-            <div class="card-icon">&#128230;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF9B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8v13H3V8"/>
+                <path d="M1 3h22v5H1z"/>
+                <path d="M10 12h4"/>
+              </svg>
+            </div>
             <h3>Archives as Folders</h3>
             <p>Browse inside ZIP, 7z, RAR, TAR, Zstd, and ISO archives directly without extracting them first.</p>
           </div>
           <div class="card">
-            <div class="card-icon">&#128269;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF9B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <circle cx="11" cy="11" r="2.5" fill="#FF7A26" stroke="none"/>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+              </svg>
+            </div>
             <h3>Instant Previews (DirectLook)</h3>
             <p>Press Space to inspect code, images, PDFs, audio, video, and archives in milliseconds.</p>
           </div>
           <div class="card">
-            <div class="card-icon">&#128225;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF9B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                <circle cx="12" cy="12" r="2" fill="#FF7A26"/>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+              </svg>
+            </div>
             <h3>Ferry Local Transfer</h3>
             <p>Send files encrypted straight from device to device on your local network — no cloud upload, no account.</p>
           </div>
           <div class="card">
-            <div class="card-icon">&#128736;</div>
+            <div class="asset-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF9B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.5" fill="#FF7A26" stroke="none"/>
+              </svg>
+            </div>
             <h3>Built-in Power Tools</h3>
             <p>Bulk rename with regex, disk usage analyzer, file checksums, format converter, and Git status bar built right in.</p>
           </div>
