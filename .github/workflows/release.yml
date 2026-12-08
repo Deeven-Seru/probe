@@ -1,0 +1,126 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.1.5)"
+        required: true
+        default: "1.1.5"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows (${{ matrix.arch }})
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - arch: x64
+            rust-target: x86_64-pc-windows-msvc
+            target-args: ""
+            out: target/release
+            dir: publish-x64
+          - arch: arm64
+            rust-target: aarch64-pc-windows-msvc
+            target-args: --target aarch64-pc-windows-msvc
+            out: target/aarch64-pc-windows-msvc/release
+            dir: publish-arm64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-${{ matrix.arch }}
+      - name: Build
+        run: cargo build --release --locked ${{ matrix.target-args }} -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate
+      - name: Collect binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory ${{ matrix.dir }} | Out-Null
+          $a = '${{ matrix.out }}'
+          Copy-Item "$a/probe.exe", "$a/directlook.exe", "$a/probe-shellguard.exe", "$a/probe-elevated.exe", "$a/probe_dialog.dll", LICENSE, THIRD_PARTY_NOTICES.md ${{ matrix.dir }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.dir }}
+          path: ${{ matrix.dir }}
+          if-no-files-found: error
+          retention-days: 1
+
+  macos:
+    name: macOS (Universal DMG)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-mac
+          workspaces: crates/rf-mac -> target/mac
+      - name: Build Probe.app (Universal)
+        run: RF_UNIVERSAL=1 macos/build.sh release
+      - name: Create Probe-mac.dmg
+        run: macos/tools/make-dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publish-mac
+          path: |
+            macos/build/Probe-mac.dmg
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: [windows, macos]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: publish-x64
+          path: publish-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: publish-arm64
+          path: publish-arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: publish-mac
+          path: publish-mac
+      - name: Resolve version
+        id: v
+        shell: pwsh
+        run: |
+          $raw = if ('${{ github.event_name }}' -eq 'workflow_dispatch') { '${{ inputs.version }}' } else { '${{ github.ref_name }}' }
+          $v = $raw.TrimStart('v')
+          $tag = "v$v"
+          "version=$v" | Out-File -Append $env:GITHUB_OUTPUT
+          "tag=$tag" | Out-File -Append $env:GITHUB_OUTPUT
+          "pre=$(if ($v.Contains('-')) { 'true' } else { 'false' })" | Out-File -Append $env:GITHUB_OUTPUT
+      - name: Install vpk
+        run: dotnet tool install -g vpk --version 1.2.161
+      - name: Pack Windows x64
+        run: vpk pack -u probe -v ${{ steps.v.outputs.version }} -p publish-x64 -e probe.exe --packTitle "Probe" --packAuthors "Deeven Seru" -i crates/rf-app/assets/probe.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff7a26"
+      - name: Pack Windows ARM64
+        run: vpk pack -u probe -v ${{ steps.v.outputs.version }} -r win-arm64 -c win-arm64 -o Releases-arm64 -p publish-arm64 -e probe.exe --packTitle "Probe" --packAuthors "Deeven Seru" -i crates/rf-app/assets/probe.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff7a26"
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ steps.v.outputs.tag }}'
+          $ver = '${{ steps.v.outputs.version }}'
+          $preFlag = if ('${{ steps.v.outputs.pre }}' -eq 'true') { '--prerelease' } else { '' }
+          $files = @(
+            Get-ChildItem Releases/* | ForEach-Object { $_.FullName }
+            Get-ChildItem Releases-arm64/* | ForEach-Object { $_.FullName }
+            Get-ChildItem publish-mac/* | ForEach-Object { $_.FullName }
+          )
+          gh release create $tag @files --title "Probe $ver" --notes "Probe File Manager $ver by Deeven Seru." $preFlag
